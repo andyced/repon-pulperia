@@ -107,8 +107,9 @@ with tab_ped:
             "stock_seguridad": st.column_config.NumberColumn("Stock de seguridad", format="%d"),
             "traer": st.column_config.NumberColumn("Comprar", format="%d"),
             "total": st.column_config.NumberColumn("Costo", format="L. %.0f"),
-            "motivo_corto": st.column_config.TextColumn("Por qué", width="large",
-                                                        help="La cuenta detrás de la cantidad. La explicación completa está en «Detalle por producto»."),
+            "motivo_corto": st.column_config.TextColumn("Cuenta", width="medium",
+                                                        help="Demanda estimada + stock de seguridad − stock actual = comprar. "
+                                                             "«Alcanza» = no hace falta comprar. La explicación completa está en «Detalle por producto»."),
         },
     )
 

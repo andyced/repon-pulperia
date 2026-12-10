@@ -68,8 +68,8 @@ def politica_pedido(
 def resumir(f) -> str:
     """La misma cuenta de `explicar`, en pocas palabras (para tablas)."""
     if f.traer > 0:
-        return f"Venta esperada {f.demanda_uds} + seguridad {f.stock_seguridad} − hay {f.stock}"
-    return f"Alcanza: hay {f.stock}, se necesitan {f.demanda_uds + f.stock_seguridad}"
+        return f"{f.demanda_uds} + {f.stock_seguridad} − {f.stock} = {f.traer}"
+    return "Alcanza"
 
 
 def _uds(n: int) -> str:

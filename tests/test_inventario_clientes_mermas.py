@@ -46,8 +46,9 @@ def test_pedido_nunca_negativo_y_explicacion_cuadra(pack):
     for r in compra.itertuples():
         assert r.motivo.startswith(f"Se recomienda comprar {r.traer} unidad")
         assert f"{r.stock_seguridad} unidad" in r.motivo
-        assert r.motivo_corto == f"Venta esperada {r.demanda_uds} + seguridad {r.stock_seguridad} − hay {r.stock}"
+        assert r.motivo_corto == f"{r.demanda_uds} + {r.stock_seguridad} − {r.stock} = {r.traer}"
     assert ped.loc[ped["traer"] == 0, "motivo"].str.startswith("No hace falta comprar").all()
+    assert (ped.loc[ped["traer"] == 0, "motivo_corto"] == "Alcanza").all()
 
 
 def test_segmentos_recuperan_perfiles(pack):
