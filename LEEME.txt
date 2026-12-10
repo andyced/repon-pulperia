@@ -1,0 +1,25 @@
+Repon — Pulpería La Esperanza
+Ciencia de Datos II
+
+1. Doble clic en abrir.bat (Windows) o ./abrir.sh (Linux/Mac).
+2. Se abre http://localhost:8501 (no necesita internet ni Excel).
+3. La primera vez abre el "Historial de referencia" (6 meses generados por simulación,
+   usados para entrenar y validar los modelos).
+   Para trabajar con datos reales: Datos y respaldos -> "Usar operación diaria".
+
+Uso diario (operación diaria):
+  Inventario  -> agregar productos con su precio, costo y existencia inicial
+  Ventas      -> buscar producto, cantidad, forma de pago, Registrar venta
+  Clientes    -> registrar abonos, fiar productos, ver estado de cuenta
+  Compras     -> lo que llega del proveedor (suma al inventario)
+  Mermas      -> vencidos, dañados o perdidos (resta del inventario)
+  Inicio      -> qué hacer hoy: qué comprar, a quién cobrar, qué revisar
+
+Todo se guarda solo en datos/operacion.db (SQLite).
+Respaldo: Datos y respaldos -> "Descargar respaldo de la base".
+Si se equivoca: anule la venta, compra, merma o abono (el inventario se corrige solo).
+
+El Excel ya no es necesario. Si tiene datos viejos en Excel o en datos/historial.db,
+se pueden importar una vez en Datos y respaldos -> Importar datos anteriores.
+
+Más detalle en README.md
